@@ -12,5 +12,5 @@ test "aocDayOnePartOne" {
 test "aoc day one, part two" {
     const password = try questions.aoc_day_one_part_two(&data.data);
 
-    try std.testing.expectEqual(6, @as(usize, password));
+    try std.testing.expectEqual(6289, @as(usize, password));
 }

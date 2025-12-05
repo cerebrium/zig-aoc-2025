@@ -115,8 +115,6 @@ pub fn aoc_day_one_part_two(turns: []const []const u8) !usize {
         current_location = current_location + turnAmount;
     }
 
-    std.debug.print("Zeros: {d}", .{zeros});
-
     return zeros;
 }
 
