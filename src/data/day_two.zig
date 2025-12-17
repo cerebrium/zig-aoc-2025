@@ -1,4 +1,4 @@
-pub const test_data = [_][]const u8{
+pub const day_two_test_data = [_][]const u8{
     "11-22",
     "95-115",
     "998-1012",

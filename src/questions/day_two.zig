@@ -12,36 +12,44 @@ const std = @import("std");
 // 4. For each match, take the string array index number and index into the number
 // array. Add it to the usize to return.
 pub fn day_two_part_one(data: []const []const u8) !usize {
-    // const total_invalid_ids: usize = 0;
+    var total_invalid_ids: usize = 0;
 
     for (data) |range| {
-        const number_range = create_arr_list();
-        const string_range = create_arr_list();
+        var str_buf: [32]u8 = undefined;
 
-        var str_buf: [usize]u8 = undefined;
+        var split = std.mem.splitAny(u8, range, "-");
+        const first = split.next();
+        const last = split.next();
 
-        const split = std.mem.splitAny(u8, range, "-");
-        const first: []const u8 = try split.buffer[0];
-        const last: []const u8 = try split.buffer[2];
-
-        var first_num = try std.format.parseInt(usize, first, 10);
-        const last_num = try std.format.parseInt(usize, last, 10);
+        var first_num = try std.fmt.parseInt(usize, first.?, 10);
+        const last_num = try std.fmt.parseInt(usize, last.?, 10);
 
         while (first_num <= last_num) {
-            const str_first_num = try std.fmt.bufPrint(&str_buf, "{d}", .first_num);
-            string_range.append(str_first_num);
+            const str_first_num = try std.fmt.bufPrint(&str_buf, "{d}", .{first_num});
 
-            number_range.append(first_num);
+            check_for_anagram(&total_invalid_ids, str_first_num, first_num);
+
             first_num += 1;
         }
     }
+
+    std.debug.print("summed_invalid_ids: {d}", .{total_invalid_ids});
+
+    return total_invalid_ids;
 }
 
-fn create_arr_list() Aligned(usize) {
-    const alloc = std.heap.page_allocator;
-    defer alloc.destroy(num_alloc);
+fn check_for_anagram(anamgram_count: *usize, prospective_num: []u8, num: usize) void {
+    const prospective_num_length = prospective_num.len;
 
-    const range = std.ArrayList(usize).initBuffer(alloc);
+    for (0..prospective_num_length) |i| {
+        const end_idx = prospective_num_length - i - 1;
+        if (i == end_idx or i < end_idx) {
+            return;
+        }
 
-    return range;
+        if (prospective_num[i] != prospective_num[end_idx]) {
+            anamgram_count.* += num;
+            return;
+        }
+    }
 }
